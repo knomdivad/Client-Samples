@@ -1,0 +1,114 @@
+locals {
+  region       = "us-west-2"
+  environment  = "uat"
+  state_prefix = "def/larger-upper/${local.environment}"
+
+  # Role ARNs
+  management_role_arn = "arn:aws:iam::000000000000:role/AWSControlTowerExecution"
+  def_role_arn   = "arn:aws:iam::111111111111:role/AWSControlTowerExecution" #replace with def account number
+  audit_role_arn      = "arn:aws:iam::222222222222:role/AWSControlTowerAudit"
+
+  tags = {
+    Environment  = local.environment
+    Project      = "def"
+    Owner        = "def-platform"
+    ManagedBy    = "Terraform"
+    BusinessUnit = "company-def"
+  }
+}
+
+# -------------------------------------------------------------------
+# Remote state - stored in management account (via assumed role)
+# -------------------------------------------------------------------
+remote_state {
+  backend = "s3"
+
+  generate = {
+    path      = "backend.tf"
+    if_exists = "overwrite"
+  }
+
+  config = {
+    bucket  = "terraform-state202506.8258"
+    key     = "${local.state_prefix}/${path_relative_to_include()}/terraform.tfstate"
+    region  = local.region
+    encrypt = true
+
+    # Optionally specify DynamoDB table (also in mgmt account)
+    # dynamodb_table = "terraform-locks"
+  }
+}
+
+# -------------------------------------------------------------------
+# Provider - deploys to child account (via assumed role)
+# -------------------------------------------------------------------
+generate "provider" {
+  path      = "provider.tf"
+  if_exists = "overwrite_terragrunt"
+  contents  = <<EOF
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+# Default provider - Assume into datalake account for resource creation
+provider "aws" {
+  region = "${local.region}"
+
+  assume_role {
+    role_arn     = "${local.def_role_arn}"
+    session_name = "terraform-def-session"
+  }
+
+  default_tags {
+    tags = ${jsonencode(local.tags)}
+  }
+}
+
+# Secondary AWS provider alias for Audit account
+provider "aws" {
+  alias  = "audit"
+  region = "us-east-1"
+
+  assume_role {
+    role_arn     = "${local.audit_role_arn}"
+    session_name = "terraform-audit-session"
+  }
+
+  default_tags {
+    tags = {
+      ManagedBy   = "Terraform"
+      Environment = "${local.environment}"
+      Project     = "def"
+    }
+  }
+}
+
+# Optional: provider for us-east-1 (e.g., global services like CloudFront, ACM)
+provider "aws" {
+  alias  = "us-east-1"
+  region = "us-east-1"
+
+  assume_role {
+    role_arn     = "${local.def_role_arn}"
+    session_name = "terraform-def-useast1-session"
+  }
+
+  default_tags {
+    tags = ${jsonencode(local.tags)}
+  }
+}
+EOF
+}
+
+# -------------------------------------------------------------------
+# Inputs for child modules
+# -------------------------------------------------------------------
+inputs = {
+  region      = local.region
+  environment = local.environment
+}

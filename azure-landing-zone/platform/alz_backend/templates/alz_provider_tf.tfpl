@@ -1,0 +1,16 @@
+provider "azurerm" {
+  features {}
+  resource_provider_registrations = "extended"
+  alias                = "${alias}"
+  subscription_id      = "${subscription_id}"
+  tenant_id            = "${tenantid}"
+  client_id            = "${client_id}"
+  client_secret        = "${client_secret}"
+}
+
+provider "azapi" {
+  subscription_id      = "${subscription_id}"
+  tenant_id            = "${tenantid}"
+  client_id            = "${client_id}"
+  client_secret        = "${client_secret}"
+}

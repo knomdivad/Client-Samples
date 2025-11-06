@@ -1,0 +1,40 @@
+trigger:
+  branches:
+    include:
+      - stg
+  paths:
+    include:
+      - platform/alz_root/*
+
+pool:
+  name: azdo-pool
+
+variables:
+  TF_ROOT: 'platform/alz_common'
+
+stages:
+  - stage: TerraformPlan
+    displayName: 'Terraform Plan'
+    jobs:
+      - job: terraform_plan
+        displayName: 'Terraform Plan'
+        steps:
+          - checkout: self
+          - task: AzureCLI@2
+            displayName: 'Terraform Plan'
+            inputs:
+              azureSubscription: 'alz-platform-svc'
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              workingDirectory: '$(TF_ROOT)'
+              inlineScript: |
+                terraform -version
+                terraform init
+                terraform plan -out=tfplan
+                terraform show -no-color tfplan > plan.txt
+          - publish: $(TF_ROOT)/tfplan
+            artifact: 'terraform-plan-$(Build.SourceBranchName)-alz_common'
+            displayName: 'Publish Terraform Plan Artifact'
+          - publish: $(TF_ROOT)/plan.txt
+            artifact: 'terraform-plan-human-$(Build.SourceBranchName)-alz_common'
+            displayName: 'Publish Human-Readable Terraform Plan'

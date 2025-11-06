@@ -1,0 +1,14 @@
+name: "alz-sandbox"
+base_archetype: "sandbox"
+policy_assignments_to_add:
+  - Deny-Public-IP-On-NIC
+  - Deny-Public-Endpoints
+  - Deny-Public-IP
+policy_assignments_to_remove: []
+  # - Enforce-DNS-Servers
+policy_definitions_to_add: []
+policy_definitions_to_remove: []
+policy_set_definitions_to_add: []
+policy_set_definitions_to_remove: []
+role_definitions_to_add: []
+role_definitions_to_remove: []

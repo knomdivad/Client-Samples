@@ -1,0 +1,11 @@
+data "terraform_remote_state" "shared" {
+  backend = "azurerm"
+  config = {
+    resource_group_name  = "{{ alz_resource_group_name }}"
+    storage_account_name = "{{ alz_storage_account_name }}"
+    container_name       = "{{ alz_container_name }}"
+    key                  = "{{ alz_prefix }}.alz.common.tfstate"
+    subscription_id      = "{{ alz_subscription_id }}"
+    tenant_id            = "{{ alz_tenant_id }}
+  }
+}

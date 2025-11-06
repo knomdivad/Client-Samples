@@ -1,0 +1,146 @@
+name: "comp"
+management_groups:
+  - archetypes:
+      - "comp-custom-root"
+    display_name: "Company"
+    exists: false
+    id: "comp-alzroot"
+    parent_id: null
+###################################
+# Workloads Management Group
+###################################
+  - archetypes:
+      - "comp-workloads"
+    display_name: "Workloads"
+    exists: false
+    id: "comp-alz-workloads-mg"
+    parent_id: "comp-alzroot"
+###################################
+  - archetypes:
+      - "online"
+    display_name: "FIS"
+    exists: false
+    id: "comp-wlz-fis-mg"
+    parent_id: "comp-alz-workloads-mg"
+
+  - archetypes:
+      - "online"
+    display_name: "DECS"
+    exists: false
+    id: "comp-wlz-decs-mg"
+    parent_id: "comp-alz-workloads-mg"
+
+  - archetypes:
+      - "online"
+    display_name: "D360"
+    exists: false
+    id: "comp-wlz-d360-mg"
+    parent_id: "comp-alz-workloads-mg"
+
+  - archetypes:
+      - "comp-lower"
+    display_name: "D360 - Lower"
+    exists: false
+    id: "comp-wlz-d360-lower-mg"
+    parent_id: "comp-wlz-d360-mg"
+
+  - archetypes:
+      - "comp-upper"
+    display_name: "D360 - Upper"
+    exists: false
+    id: "comp-wlz-d360-upper-mg"
+    parent_id: "comp-wlz-d360-mg"
+
+  - archetypes:
+      - "online"
+    display_name: "US"
+    exists: false
+    id: "comp-wlz-us-mg"
+    parent_id: "comp-alz-workloads-mg"
+
+  - archetypes:
+      - "comp-lower"
+    display_name: "Lower - US"
+    exists: false
+    id: "comp-wlz-us-lower-mg"
+    parent_id: "comp-wlz-us-mg"
+
+  - archetypes:
+      - "comp-upper"
+    display_name: "Upper - US"
+    exists: false
+    id: "comp-wlz-us-upper-mg"
+    parent_id: "comp-wlz-us-mg"
+
+  - archetypes:
+      - "online"
+    display_name: "AI"
+    exists: false
+    id: "comp-wlz-ai-mg"
+    parent_id: "comp-alz-workloads-mg"
+
+  - archetypes:
+      - "online"
+    display_name: "Data Lake"
+    exists: false
+    id: "comp-wlz-datalake-mg"
+    parent_id: "comp-alz-workloads-mg"
+
+  - archetypes:
+      - "online"
+    display_name: "AVD"
+    exists: false
+    id: "comp-wlz-avd-mg"
+    parent_id: "comp-alz-workloads-mg"
+
+
+###################################
+# Corp Management Group
+###################################
+  - archetypes:
+      - "corp"
+    display_name: "Shared Services"
+    exists: false
+    id: "comp-wlz-shrdsvcs-mg"
+    parent_id: "comp-alz-workloads-mg"
+
+###################################
+# Platform Management Group
+###################################
+  - archetypes:
+      - "platform"
+    display_name: "Platform"
+    exists: false
+    id: "comp-alz-platform-mg"
+    parent_id: "comp-alzroot"
+
+  - archetypes:
+      - "management"
+    display_name: "Management"
+    exists: false
+    id: "comp-alz-mgmt-mg"
+    parent_id: "comp-alz-platform-mg"
+
+  - archetypes:
+      - "connectivity"
+    display_name: "Connectivity"
+    exists: false
+    id: "comp-alz-conn-mg"
+    parent_id: "comp-alz-platform-mg"
+
+  - archetypes:
+      - "identity"
+    display_name: "Identity"
+    exists: false
+    id: "comp-alz-ident-mg"
+    parent_id: "comp-alz-platform-mg"
+
+###################################
+# Sanbox Management Group
+###################################
+  - archetypes:
+      - "comp-sandbox"
+    display_name: "Sandboxes"
+    exists: false
+    id: "comp-alz-sandbox-mg"
+    parent_id: "comp-alzroot"

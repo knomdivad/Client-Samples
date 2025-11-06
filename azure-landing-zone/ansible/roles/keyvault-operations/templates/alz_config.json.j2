@@ -1,0 +1,24 @@
+{
+  "alz_config": {
+    "prefix": "{{ alz_config.prefix }}",
+    "state_config": {
+      "resource_group_name": "{{ alz_config.state_config.resource_group_name }}",
+      "storage_account_name": "{{ alz_config.state_config.storage_account_name }}",
+      "container_name": "{{ alz_config.state_config.container_name }}",
+      "tenant_id": "{{ alz_config.state_config.tenant_id }}",
+      "subscription_id": "{{ alz_config.state_config.subscription_id }}",
+      "client_id": "{{ alz_config.state_config.client_id }}",
+      "client_secret": "{{ alz_config.state_config.client_secret }}"
+    },
+    "client_config": {
+      "tenant_id": "{{ alz_config.client_config.tenant_id }}",
+      "client_id": "{{ alz_config.client_config.client_id }}",
+      "client_secret": "{{ alz_config.client_config.client_secret }}"
+    },
+    "alz_subscriptions": {
+      "ident": "{{ alz_config.alz_subscriptions.ident }}",
+      "conn": "{{ alz_config.alz_subscriptions.conn }}",
+      "mgmt": "{{ alz_config.alz_subscriptions.mgmt }}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+    "name": "Inherit-RG-Tags",
+    "type": "Microsoft.Authorization/policyAssignments",
+    "apiVersion": "2019-09-01",
+    "properties": {
+        "description": "Resources Inherit Tags from Resource Groups",
+        "displayName": "Resources Inherit Tags from Resource Groups",
+        "notScopes": [],
+        "parameters": {
+        } ,
+        "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/mg-alzroot/providers/Microsoft.Authorization/policyDefinitions/Inherit-RG-Tags",
+        "nonComplianceMessages": [
+          {
+            "message": "{enforcementMode} to be applied against tags in resources."
+          }
+        ],
+        "scope": "${current_scope_resource_id}",
+        "enforcementMode": null,
+        "nonComplianceMessages": [
+        {
+            "message": "Tags must be inherited from the Resource Group."
+        }
+        ]
+    },
+    "location": "${default_location}",
+    "identity": {
+        "type": "SystemAssigned"
+    }
+}

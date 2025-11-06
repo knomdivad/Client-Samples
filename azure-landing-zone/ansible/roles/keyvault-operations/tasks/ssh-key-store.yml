@@ -1,0 +1,15 @@
+---
+
+# - name: set keyvault data | ssh key pub
+#   shell: >
+#     az keyvault secret set \
+#       --vault-name {{ automation_kv }} \
+#       --name '{{ ( }}' \
+#       --value '{{ kv_secret }}'
+
+# - name: set keyvault data | ssh key private
+#   shell: >
+#     az keyvault secret set \
+#       --vault-name {{ automation_kv }} \
+#       --name '{{ }}' \
+#       --value '{{ kv_secret }}'

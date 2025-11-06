@@ -1,0 +1,48 @@
+{
+    "name": "Audit-Man-Tags-Init",
+    "type": "Microsoft.Authorization/policySetDefinitions",
+    "apiVersion": "2021-06-01",
+    "properties": {
+        "displayName": "Audit Mandatory Tags - Initiative",
+        "description": "Audits resources and resource groups for required tags.",
+        "metadata": {
+            "category": "Tags"
+        },
+        "parameters": {
+            "mandatoryTags": { 
+                "type": "Array",
+                "defaultValue": [
+                    "Environment",
+                    "CostCenter",
+                    "Project",
+                    "Application",
+                    "Compliance",
+                    "BusinessUnit",
+                    "ServiceLevel"
+                ],
+                "metadata": {
+                    "description": "List of mandatory tags to audit.",
+                    "displayName": "Mandatory Tags"
+                }
+            }
+        },
+        "policyDefinitions": [
+            {
+                "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/mg-alzroot/providers/Microsoft.Authorization/policyDefinitions/Audit-Tags-Mandatory-Rg",
+                "parameters": {
+                    "mandatoryTags": { 
+                        "value": "[parameters('mandatoryTags')]"
+                    }
+                }
+            },
+            {
+                "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/mg-alzroot/providers/Microsoft.Authorization/policyDefinitions/Audit-Tags-Mandatory",
+                "parameters": {
+                    "mandatoryTags": { 
+                        "value": "[parameters('mandatoryTags')]"
+                    }
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,1 @@
+az network bastion ssh --name "bas-prd-cne" --subscription xxxxx --resource-group "rg-company-bastion-prd-cne" --target-resource-id "/subscriptions/xxxxx/resourceGroups/rg-company-mgmt-prd-cne/providers/Microsoft.Compute/virtualMachines/vmjumpprdcne" --auth-type "ssh-key" --username "adminuser" --ssh-key '.ssh/id_rsa'

@@ -1,0 +1,12 @@
+---
+
+- name: set secret to azure keyvault
+  hosts: localhost
+  debugger: "{{ debug_level | default('never') }}"
+  gather_facts: true
+  become: false
+  tasks:
+    - name: kv operations
+      include_role:
+        name: 'keyvault-operations'
+      tags: [set,output]

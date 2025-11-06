@@ -1,0 +1,32 @@
+cred_type: alz_config
+sp_name: "sp_name"
+
+# Use this var for chaning where the AZ keyvault is
+automation_subscription_id: '00000000-0000-0000-0000-000000000000'
+
+alz_config:
+  prefix      : "customer-prefix"
+  config_name : "customer-config"
+
+  state_config: 
+    resource_group_name  : "rg-company-automation-shared-services"
+    storage_account_name : "company"
+    container_name       : "terraform-state"
+    subscription_id      : "00000000-0000-0000-0000-000000000000"
+    tenant_id            : "00000000-0000-0000-0000-000000000000"
+    client_id            : "1294aad8-753d-4f8b-8d4b-e7e2aa7534eb"
+    client_secret        : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    
+  client_config:
+    tenant_id            : "00000000-0000-0000-0000-000000000000"
+    client_id            : "1294aad8-753d-4f8b-8d4b-e7e2aa7534eb"
+    client_secret        : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+  alz_subscriptions:
+    ident: "01aefa56-8c01-4e69-bf3c-bf34148322fa"
+    conn: "e007f390-9eb5-4bcd-8817-c939f0a8d4e7"
+    mgmt: "10090082-af41-4e36-96ab-02781fddb655"
+
+# ansible-playbook kv_set.yml \
+# --extra-vars="@./survey_local/kvset_alz_config.yml" \
+# --tags set

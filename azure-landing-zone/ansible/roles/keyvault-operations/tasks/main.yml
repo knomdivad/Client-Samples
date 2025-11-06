@@ -1,0 +1,53 @@
+---
+# set json value from template
+- name: set subscription to where KV is located
+  shell: >
+    az account set --subscription {{ automation_subscription_id }}
+  tags: [always]
+
+- name: set json kv value to fact
+  set_fact:
+    kv_secret: "{{ lookup('template', cred_type +'.json.j2') | to_nice_json }}"
+  tags: [set]
+
+- name: kvsecret | debug
+  debug:
+    msg: |
+      "{{ kv_secret | from_json }}"
+  tags: [set]
+
+- name: get 180 days out for expire
+  set_fact:
+    expire_date : "{{ lookup('pipe', 'date --iso-8601=seconds --utc --date=\"+180 days\"')}}"
+    future_date : "{{ lookup('pipe', \"date -u -d '+90 days' '+%Y-%m-%dT%H:%M:%SZ'\") }}"
+  tags: [set]
+
+- name: set keyvault data
+  shell: >
+    az keyvault secret set \
+      --vault-name {{ automation_kv }} \
+      --name '{{ (kv_secret | from_json).name if cred_type != "alz_config" else alz_config.config_name }}' \
+      --value '{{ kv_secret }}' \
+      --expires '{{ future_date }}' \ 
+      --content-type 'application/json'
+  vars:
+      
+  tags: [set]
+
+- name: kv output
+  shell: >
+    az keyvault secret show \
+    --vault-name {{ automation_kv }} \
+    --name '{{ sp_name }}' \
+    --query value --output tsv
+  register: kv_out
+  tags: [output]
+
+- set_fact:
+    # kv_json: "{{ (kv_out.stdout | from_json).value }}"
+    kv_json: "{{ kv_out.stdout }}"
+  tags: [output]
+
+- name: kv_output | debug
+  debug: msg="{{ kv_json }}"
+  tags: [output]

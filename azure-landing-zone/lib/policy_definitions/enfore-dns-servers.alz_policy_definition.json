@@ -1,0 +1,68 @@
+{
+  "type": "Microsoft.Authorization/policyDefinitions",
+  "apiVersion": "2021-06-01",
+  "name": "Enforce-DNS-Servers",
+  "properties": {
+    "displayName": "Enforce DNS Servers on Virtual Networks",
+    "policyType": "Custom",
+    "mode": "All",
+    "description": "Ensures custom DNS servers are set to specified IPs on virtual networks.",
+    "metadata": {
+      "category": "Network"
+    },
+    "parameters": {
+      "dnsServers": {
+        "type": "Array",
+        "metadata": {
+          "displayName": "Custom DNS servers",
+          "description": "The list of required custom DNS servers."
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Network/virtualNetworks"
+          },
+          {
+            "anyOf": [
+              {
+                "count": {
+                  "field": "Microsoft.Network/virtualNetworks/dhcpOptions.dnsServers[*]"
+                },
+                "notEquals": "[length(parameters('dnsServers'))]"
+              },
+              {
+                "count": {
+                  "field": "Microsoft.Network/virtualNetworks/dhcpOptions.dnsServers[*]",
+                  "where": {
+                    "field": "Microsoft.Network/virtualNetworks/dhcpOptions.dnsServers[*]",
+                    "in": "[parameters('dnsServers')]"
+                  }
+                },
+                "notEquals": "[length(field('Microsoft.Network/virtualNetworks/dhcpOptions.dnsServers[*]'))]"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "modify",
+        "details": {
+          "roleDefinitionIds": [
+            "/providers/microsoft.authorization/roleDefinitions/4d97b98b-1d4f-4787-a291-c67834d212e7"
+          ],
+          "operations": [
+            {
+              "operation": "addOrReplace",
+              "field": "Microsoft.Network/virtualNetworks/dhcpOptions.dnsServers",
+              "value": "[parameters('dnsServers')]"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

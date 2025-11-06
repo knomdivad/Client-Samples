@@ -1,0 +1,6 @@
+---
+debug_level: never
+
+# ansible-playbook kv_show.yml \
+# --extra-vars="cred_type=service_principal sp_name=terraform-alz" \
+# --tags output

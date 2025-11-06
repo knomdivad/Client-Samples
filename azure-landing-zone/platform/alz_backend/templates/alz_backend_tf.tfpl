@@ -1,0 +1,26 @@
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "${rgname}"
+    storage_account_name = "${storage_account_name}"
+    container_name       = "${container_name}"
+    key                  = "${storage_key}"
+    subscription_id      = "${subscription_id}"
+    tenant_id            = "${tenantid}"
+    client_id            = "${client_id}"
+    client_secret        = "${client_secret}"
+  }
+}
+
+data "terraform_remote_state" "shared" {
+  backend = "azurerm"
+  config = {
+    resource_group_name  = "${rgname}"
+    storage_account_name = "${storage_account_name}"
+    container_name       = "${container_name}"
+    key                  = "${storage_key_shared}"
+    subscription_id      = "${subscription_id}"
+    tenant_id            = "${tenantid}"
+    client_id            = "${client_id}"
+    client_secret        = "${client_secret}"
+  }
+}

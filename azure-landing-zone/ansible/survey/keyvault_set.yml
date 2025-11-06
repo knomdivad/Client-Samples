@@ -1,0 +1,14 @@
+---
+debug_level: never
+
+cred_type: service_principal
+
+sp_name: 'kv-secret-test'
+client_id: 'some client id'
+tenant_id: 'some tenant_id'
+client_secret: 'some client_secret'
+subscription_id: 'some subscription_id'
+
+#  ansible-playbook kv_set.yml \
+#  --extra-vars="@./survey/keyvault_set.yml" \
+#  --tags set

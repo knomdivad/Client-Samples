@@ -1,0 +1,58 @@
+parameters:
+  - name: tf_action
+    displayName: 'Terraform Action'
+    type: string
+    default: 'plan'
+    values:
+      - plan
+      - apply
+  - name: tf_folder
+    displayName: 'Terraform Folder'
+    type: string
+    default: 'alz_common'
+    values:
+      - alz_common
+      - alz_core
+      - alz_management
+      - alz_privatelink
+      - alz_virtualwan
+
+trigger: none
+
+pool:
+  name: lin-pool
+
+variables:
+  TF_ROOT: 'platform/${{ parameters.tf_folder }}'
+
+stages:
+  - stage: TerraformAction
+    displayName: 'Terraform $(tf_action | title)'
+    jobs:
+      - job: terraform_action
+        displayName: 'Terraform $(tf_action | title)'
+        steps:
+          - checkout: self
+          - task: AzureCLI@2
+            displayName: 'Terraform $(tf_action | title)'
+            inputs:
+              azureSubscription: 'alz-platform-svc'
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              workingDirectory: '$(TF_ROOT)'
+              inlineScript: |
+                terraform -version
+                terraform init
+                if [ "${{ parameters.tf_action }}" = "plan" ]; then
+                  terraform plan -out=tfplan
+                  terraform show -no-color tfplan > plan.txt
+                else
+                  terraform apply -auto-approve
+                fi
+          - ${{ if eq(parameters.tf_action, 'plan') }}:
+              - publish: $(TF_ROOT)/tfplan
+                artifact: 'terraform-plan-$(Build.SourceBranchName)-${{ parameters.tf_folder }}'
+                displayName: 'Publish Terraform Plan Artifact'
+              - publish: $(TF_ROOT)/plan.txt
+                artifact: 'terraform-plan-human-$(Build.SourceBranchName)-${{ parameters.tf_folder }}'
+                displayName: 'Publish Human-Readable Terraform Plan'

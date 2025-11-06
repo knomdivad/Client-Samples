@@ -1,0 +1,89 @@
+name: "alz-custom"
+management_groups:
+  - archetypes:
+      - "alz-custom-root"
+    display_name: "Azure Landing Zone - Root"
+    exists: false
+    id: "mg-alz-root"
+    parent_id: null
+###################################
+# Workloads Management Group
+###################################
+  - archetypes:
+      - "wlz-workloads"
+    display_name: "Workloads"
+    exists: false
+    id: "mg-workloads"
+    parent_id: "mg-alz-root"
+###################################
+  - archetypes:
+      - "wlz-lower"
+    display_name: "Workloads - Lower"
+    exists: false
+    id: "mg-lower-workloads"
+    parent_id: "mg-workloads"
+
+  - archetypes:
+      - "wlz-upper"
+    display_name: "Workloads - Upper"
+    exists: false
+    id: "mg-upper-workloads"
+    parent_id: "mg-workloads"
+
+  - archetypes:
+      - "online"
+    display_name: "Workloads - Online"
+    exists: false
+    id: "mg-online-workloads"
+    parent_id: "mg-workloads"
+
+###################################
+# Corp Management Group
+###################################
+  - archetypes:
+      - "company-sharedsvcs"
+    display_name: "Shared Services"
+    exists: false
+    id: "mg-company-shared-services"
+    parent_id: "mg-workloads"
+
+###################################
+# Platform Management Group
+###################################
+  - archetypes:
+      - "platform"
+    display_name: "Platform"
+    exists: false
+    id: "mg-alz-platform"
+    parent_id: "mg-alz-root"
+
+  - archetypes:
+      - "management"
+    display_name: "Management"
+    exists: false
+    id: "mg-alz-mgmt"
+    parent_id: "mg-alz-platform"
+
+  - archetypes:
+      - "connectivity"
+    display_name: "Connectivity"
+    exists: false
+    id: "mg-alz-conn"
+    parent_id: "mg-alz-platform"
+
+  - archetypes:
+      - "identity"
+    display_name: "Identity"
+    exists: false
+    id: "mg-alz-ident"
+    parent_id: "mg-alz-platform"
+
+###################################
+# Sanbox Management Group
+###################################
+  - archetypes:
+      - "alz-sandbox"
+    display_name: "Sandboxes"
+    exists: false
+    id: "mg-alz-sandbox"
+    parent_id: "mg-alz-root"

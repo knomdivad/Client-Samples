@@ -1,0 +1,11 @@
+name: "comp-custom-root"
+base_archetype: "root"
+policy_assignments_to_add:
+  - Inherit-RG-Tags
+  - Asn-Audit-Man-Tags
+  - Enforce-DNS-Servers
+policy_definitions_to_add:
+  - Inherit-RG-Tags
+  - Enforce-DNS-Servers
+policy_set_definitions_to_add:
+  - Audit-Man-Tags-Init

@@ -1,0 +1,54 @@
+---
+debug_level: never
+local_run: false
+
+kvformat : "%Y-%m-%dT%H:%M:%S%z"
+isoformat: "%Y-%m-%dT%H:%M:%S.%fZ"
+
+automation_kv: kv-company-automation
+
+automation_tenant_id:       '00000000-0000-0000-0000-000000000000'
+automation_subscription_id: '00000000-0000-0000-0000-000000000000'
+
+cred_type: 'service_principal'
+
+# 'service_principal'
+sp_name: 'default-demo'
+client_id: '<client id>'
+tenant_id: '<tenant id>'
+client_secret: '< client secret>'
+subscription_id: '< subscription id >'
+
+#iam
+aws_account_id: ""
+aws_access_key_id: ""
+aws_secret_access_key: ""
+
+# storage account sas token
+sas_token: ""
+storage_account_name: ""
+storage_account_container: ""
+
+# Azure Landing Zone - Configuration
+alz_config:
+  prefix      : "company-ps"
+  config_name : "company-ps-config"
+
+  state_config: 
+    resource_group_name  : "rg-company-automation-shared-services"
+    storage_account_name : "company"
+    container_name       : "terraform-state"
+    tenant_id            : ""
+    subscription_id      : ""
+    client_id            : ""
+    client_secret        : ""
+    
+  client_config:
+    tenant_id       : ""
+    client_id       : ""
+    client_secret   : ""
+
+  alz_subscriptions:
+    ident : ""
+    conn  : ""
+    mgmt  : ""

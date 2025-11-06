@@ -1,0 +1,12 @@
+---
+cred_type: az_devops_pat
+
+automation_kv              : 'prd-alz-infraops-eus-kv'
+automation_tenant_id       : '00000000-0000-0000-0000-000000000000'
+automation_subscription_id : '00000000-0000-0000-0000-000000000000'
+
+azdo_pat_token_name   : 'azdo-automation-agents'
+azdo_pat_token        : 'xxxxxx'
+azdo_pat_organization : 'https://dev.azure.com/company'
+
+# ansible-playbook kv_set.yml --extra-vars="@./survey/kvset_azdopat.yml" --tags set

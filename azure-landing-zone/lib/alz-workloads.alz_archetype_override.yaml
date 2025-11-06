@@ -1,0 +1,12 @@
+name: "wlz-workloads"
+base_archetype: "landing_zones"
+policy_assignments_to_add:
+  - Deploy-Private-DNS-Zones
+policy_assignments_to_remove:
+  - Deny-HybridNetworking
+policy_definitions_to_add: []
+policy_definitions_to_remove: []
+policy_set_definitions_to_add: []
+policy_set_definitions_to_remove: []
+role_definitions_to_add: []
+role_definitions_to_remove: []

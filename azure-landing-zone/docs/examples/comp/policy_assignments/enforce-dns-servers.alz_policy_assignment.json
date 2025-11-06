@@ -1,0 +1,29 @@
+{
+    "name": "Enforce-DNS-Servers",
+    "type": "Microsoft.Authorization/policyAssignments",
+    "apiVersion": "2019-09-01",
+    "properties": {
+        "description": "This policy ensures that virtual networks are configured with the specified DNS servers.",
+        "displayName": "Enforce Specific DNS Servers on Virtual Networks",
+        "notScopes": [],
+        "parameters": {
+        } ,
+        "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/comp-alzroot/providers/Microsoft.Authorization/policyDefinitions/Enforce-DNS-Servers",
+        "nonComplianceMessages": [
+          {
+            "message": "{enforcementMode} to be applied against virtual network."
+          }
+        ],
+        "scope": "${current_scope_resource_id}",
+        "enforcementMode": null,
+        "nonComplianceMessages": [
+        {
+            "message": "DNS Servers must be set to pre-defined set."
+        }
+        ]
+    },
+    "location": "${default_location}",
+    "identity": {
+        "type": "SystemAssigned"
+    }
+}

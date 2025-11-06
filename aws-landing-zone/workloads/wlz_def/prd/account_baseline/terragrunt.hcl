@@ -1,0 +1,38 @@
+include "root" {
+ path = find_in_parent_folders("root.hcl")
+}
+
+terraform {
+   source = "../../../modules/account_baselines"
+}
+
+dependency "vpc" {
+  config_path = "../vpc"
+  mock_outputs = {
+    vpc_id = "vpc-12345678"
+    tags   = {
+      Environment = "prd"
+      Project     = "DEF"
+    }
+  }
+}
+
+inputs = {
+  region           = "us-west-2"
+  environment      = "prd" #customer to modify
+  account_name     = "upper-prd" #customer to modify
+  application_name = "DEF" #customer to modify
+  cost_center      = "1234" #customer to modify
+  business_unit    = "company-def" #customer to modify
+  account_id      = "111111111111"  # replace with your account ID
+
+
+  # CloudTrail setup (empty means it creates its own bucket)
+  cloudtrail_bucket = ""
+
+ #base_tags = dependency.vpc.outputs.tags
+
+  additional_tags = {
+    ManagedBy = "Terraform"
+  }
+}

@@ -1,0 +1,130 @@
+
+.vscode
+*.pyc
+crash.log
+debug.log
+
+pull-secret.txt
+#######################################
+# Terraform
+#######################################
+# Credentials
+app-service-principal.json
+*gcp.json
+terraform/plans/gcp-k8/*service_account.json
+
+# state/vars/tf providers
+.terraform.lock.hcl
+terraform/modules/*.zip
+**/.terraform/*
+terraform.tfstate.d/
+*.tfstate.backup
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+*terraform.tfstate*
+.terraform
+
+# vars
+*.tfvars
+# do not ignore terraform.tfvars
+!terraform.tfvars
+!alz_*.tfvars
+
+# Override
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+#plans
+*.plan
+*.out
+
+# Backend
+backend*.tf
+backend_terraform.tf
+!backend_alz.tf
+alz_backend_*.tf
+
+#provider
+alz_provider_*.tf
+
+# locals
+*_local.tf
+
+#######################################
+# Ansible
+#######################################
+
+ansible/collections/ansible_collections/
+*.retry
+ansible/survey_local/
+ansible/*_local.yml
+ansible/test_local/
+ansible/dev_local/
+ansible/collections/ansible_collections/
+ansible_local.cfg
+
+*_local.yml
+*local.yml
+test*.yml
+debug*.yml
+
+execution-environment/_build
+execution-environment/Dockerfile
+#######################################
+# Other
+#######################################
+
+# KubeConfig
+*kubeconfig*
+
+#python venv
+venv/
+env/
+.venv/
+.env/
+
+######################
+# OS generated files #
+######################
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.idea
+.tox
+*.sublime*
+*.egg-info
+Icon?
+ehthumbs.db
+Thumbs.db
+.eggs
+.dump
+
+# Compressed Files - Should be in Cloud Storage
+*.zip
+Linux_x86*
+.zip*
+.msi
+.rar
+.tar
+.7z
+.tgz
+.rpm
+.jar
+
+# AVM
+.alzlib
+
+# alz
+
+# *.alz_architecture_definition.json
+# *.alz_architecture_definition.yaml
+# *.alz_architecture_definition.yml
+
+# Terragrunt
+.terragrunt-stack
+*-stack/

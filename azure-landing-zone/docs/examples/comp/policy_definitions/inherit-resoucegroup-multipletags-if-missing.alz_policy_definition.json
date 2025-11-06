@@ -1,0 +1,156 @@
+{
+  "properties": {
+  "displayName": "Add multiple tags to resource if missing",
+  "mode": "Indexed",
+  "description": "Adds multiple tags with its value from the parent resource group when any resource missing this tag is created or updated. Existing resources can be remediated by triggering a remediation task. If the tag exists with a different value it will not be changed.",
+  "metadata": {
+    "category": "Tags",
+    "version": "1.0.0"
+ },
+  "parameters": {
+    "effect": {
+      "type": "String",
+      "metadata": {
+        "displayName": "Effect",
+        "description": "Enable or disable the execution of the policy"
+      },
+      "allowedValues": [
+        "Modify"
+      ],
+      "defaultValue": "Modify"
+    },
+    "Environment": {
+      "type": "String",
+      "metadata": {
+        "version": "1.0.0",
+        "displayName": "Environment",
+        "description": "Name of the tag, such as 'environment'"
+      }
+    },
+    "CostCenter": {
+      "type": "String",
+      "metadata": {
+        "displayName": "Cost Center",
+        "description": "Associates the resource with a specific cost center for billing purposes"
+      }
+    },
+    "Project": {
+      "type": "String",
+      "metadata": {
+        "displayName": "Project",
+        "description": "Links the resource to a specific project"
+      }
+    },
+    "Application": {
+      "type": "String",
+      "metadata": {
+        "displayName": "Application",
+        "description": "Identifies the application that the resource supports"
+      }
+    },
+    "Compliance": {
+      "type": "String",
+      "metadata": {
+        "displayName": "Compliance",
+        "description": "Indicates the compliance requirements the resource adheres to. Majorly applied onf Database or file Storage resources"
+      }
+    },
+    "BusinessUnit": {
+      "type": "String",
+      "metadata": {
+        "displayName": "BusinessUnit",
+        "description": "Identifies the business unit that owns the resource. {Company Business Units, Product Group, Department) "
+      }
+    },
+    "ServiceLevel": {
+      "type": "String",
+      "metadata": {
+        "displayName": "ServiceLevel",
+        "description": "Defines the service level or SLA associated with the resource."
+      }
+    }
+  },
+  "policyRule": {
+    "if": {
+      "anyOf": [
+        {
+          "field": "[concat('tags[', parameters('Environment'), ']')]",
+          "exists": "false"
+        },
+        {
+          "field": "[concat('tags[', parameters('CostCenter'), ']')]",
+          "exists": "false"
+        },
+        {
+          "field": "[concat('tags[', parameters('Project'), ']')]",
+          "exists": "false"
+        },
+        {
+          "field": "[concat('tags[', parameters('Application'), ']')]",
+          "exists": "false"
+        },
+        {
+          "field": "[concat('tags[', parameters('Compliance'), ']')]",
+          "exists": "false"
+        },
+        {
+          "field": "[concat('tags[', parameters('BusinessUnit'), ']')]",
+          "exists": "false"
+        },
+        {
+          "field": "[concat('tags[', parameters('ServiceLevel'), ']')]",
+          "exists": "false"
+        }
+      ]
+    },
+    "then": {
+      "effect": "[parameters('effect')]",
+      "details": {
+        "roleDefinitionIds": [
+          "/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c"
+        ],
+        "operations": [
+          {
+            "operation": "add",
+            "field": "[concat('tags[', parameters('Environment'), ']')]",
+            "value": "[resourceGroup().tags[parameters('Environment')]]"
+          },
+          {
+            "operation": "add",
+            "field": "[concat('tags[', parameters('CostCenter'), ']')]",
+            "value": "[resourceGroup().tags[parameters('CostCenter')]]"
+          },
+          {
+            "operation": "add",
+            "field": "[concat('tags[', parameters('Project'), ']')]",
+            "value": "[resourceGroup().tags[parameters('Project')]]"
+          },
+          {
+            "operation": "add",
+            "field": "[concat('tags[', parameters('Application'), ']')]",
+            "value": "[resourceGroup().tags[parameters('Application')]]"
+          },
+          {
+            "operation": "add",
+            "field": "[concat('tags[', parameters('Compliance'), ']')]",
+            "value": "[resourceGroup().tags[parameters('Compliance')]]"
+          },
+          {
+            "operation": "add",
+            "field": "[concat('tags[', parameters('BusinessUnit'), ']')]",
+            "value": "[resourceGroup().tags[parameters('BusinessUnit')]]"
+          },
+          {
+            "operation": "add",
+            "field": "[concat('tags[', parameters('ServiceLevel'), ']')]",
+            "value": "[resourceGroup().tags[parameters('ServiceLevel')]]"
+          }
+        ]
+      }
+    }
+  }
+},
+"id": "/providers/Microsoft.Authorization/policyDefinitions/Inherit-RG-Tags",
+"type": "Microsoft.Authorization/policyDefinitions",
+"name": "Inherit-RG-Tags"
+}
