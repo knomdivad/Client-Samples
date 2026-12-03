@@ -159,18 +159,19 @@
           </interface-management-profile>
         </profiles>
         <ike>
+          <!-- Next step when PAN-OS and Azure support it: RFC 9370 ML-KEM hybrid IKEv2. -->
           <crypto-profiles>
             <ike-crypto-profiles>
               <entry name="default">
                 <encryption>
-                  <member>aes-128-cbc</member>
-                  <member>3des</member>
+                  <member>aes-256-cbc</member>
+                  <member>aes-256-gcm</member>
                 </encryption>
                 <hash>
-                  <member>sha1</member>
+                  <member>sha384</member>
                 </hash>
                 <dh-group>
-                  <member>group2</member>
+                  <member>group20</member>
                 </dh-group>
                 <lifetime>
                   <hours>8</hours>
@@ -178,13 +179,13 @@
               </entry>
               <entry name="Suite-B-GCM-128">
                 <encryption>
-                  <member>aes-128-cbc</member>
+                  <member>aes-256-cbc</member>
                 </encryption>
                 <hash>
-                  <member>sha256</member>
+                  <member>sha384</member>
                 </hash>
                 <dh-group>
-                  <member>group19</member>
+                  <member>group20</member>
                 </dh-group>
                 <lifetime>
                   <hours>8</hours>
@@ -209,14 +210,14 @@
               <entry name="default">
                 <esp>
                   <encryption>
-                    <member>aes-128-cbc</member>
-                    <member>3des</member>
+                    <member>aes-256-cbc</member>
+                    <member>aes-256-gcm</member>
                   </encryption>
                   <authentication>
-                    <member>sha1</member>
+                    <member>sha384</member>
                   </authentication>
                 </esp>
-                <dh-group>group2</dh-group>
+                <dh-group>group20</dh-group>
                 <lifetime>
                   <hours>1</hours>
                 </lifetime>
@@ -224,13 +225,13 @@
               <entry name="Suite-B-GCM-128">
                 <esp>
                   <encryption>
-                    <member>aes-128-gcm</member>
+                    <member>aes-256-gcm</member>
                   </encryption>
                   <authentication>
                     <member>none</member>
                   </authentication>
                 </esp>
-                <dh-group>group19</dh-group>
+                <dh-group>group20</dh-group>
                 <lifetime>
                   <hours>1</hours>
                 </lifetime>
@@ -253,10 +254,10 @@
             <global-protect-app-crypto-profiles>
               <entry name="default">
                 <encryption>
-                  <member>aes-128-cbc</member>
+                  <member>aes-256-cbc</member>
                 </encryption>
                 <authentication>
-                  <member>sha1</member>
+                  <member>sha384</member>
                 </authentication>
               </entry>
             </global-protect-app-crypto-profiles>

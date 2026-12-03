@@ -49,13 +49,15 @@ resource "azurerm_virtual_network_gateway_connection" "vng-conn" {
   connection_protocol        = "IKEv2"
   dpd_timeout_seconds        = "45"
 
+  # Crypto aligns with Palo Alto Suite-B-GCM-256 (ECDH P-384 / group20).
+  # Next step when PAN-OS and Azure support it: RFC 9370 ML-KEM hybrid IKEv2.
   ipsec_policy {
-    dh_group         = "DHGroup14"
+    dh_group         = "ECP384"
     ike_encryption   = "AES256"
-    ike_integrity    = "SHA256"
-    ipsec_encryption = "AES256"
-    ipsec_integrity  = "SHA256"
-    pfs_group        = "PFS2048"
+    ike_integrity    = "SHA384"
+    ipsec_encryption = "GCMAES256"
+    ipsec_integrity  = "GCMAES256"
+    pfs_group        = "ECP384"
     sa_lifetime      = "28800"
 
   }
