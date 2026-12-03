@@ -159,6 +159,7 @@
           </interface-management-profile>
         </profiles>
         <ike>
+          <!-- Next step when PAN-OS and Azure support it: RFC 9370 ML-KEM hybrid IKEv2. -->
           <crypto-profiles>
             <ike-crypto-profiles>
               <entry name="default">
