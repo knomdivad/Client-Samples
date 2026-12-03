@@ -164,14 +164,14 @@
             <ike-crypto-profiles>
               <entry name="default">
                 <encryption>
-                  <member>aes-256-cbc</member>
-                  <member>aes-256-gcm</member>
+                  <member>aes-128-cbc</member>
+                  <member>3des</member>
                 </encryption>
                 <hash>
-                  <member>sha384</member>
+                  <member>sha1</member>
                 </hash>
                 <dh-group>
-                  <member>group20</member>
+                  <member>group2</member>
                 </dh-group>
                 <lifetime>
                   <hours>8</hours>
@@ -179,13 +179,13 @@
               </entry>
               <entry name="Suite-B-GCM-128">
                 <encryption>
-                  <member>aes-256-cbc</member>
+                  <member>aes-128-cbc</member>
                 </encryption>
                 <hash>
-                  <member>sha384</member>
+                  <member>sha256</member>
                 </hash>
                 <dh-group>
-                  <member>group20</member>
+                  <member>group19</member>
                 </dh-group>
                 <lifetime>
                   <hours>8</hours>
@@ -210,14 +210,14 @@
               <entry name="default">
                 <esp>
                   <encryption>
-                    <member>aes-256-cbc</member>
-                    <member>aes-256-gcm</member>
+                    <member>aes-128-cbc</member>
+                    <member>3des</member>
                   </encryption>
                   <authentication>
-                    <member>sha384</member>
+                    <member>sha1</member>
                   </authentication>
                 </esp>
-                <dh-group>group20</dh-group>
+                <dh-group>group2</dh-group>
                 <lifetime>
                   <hours>1</hours>
                 </lifetime>
@@ -225,13 +225,13 @@
               <entry name="Suite-B-GCM-128">
                 <esp>
                   <encryption>
-                    <member>aes-256-gcm</member>
+                    <member>aes-128-gcm</member>
                   </encryption>
                   <authentication>
                     <member>none</member>
                   </authentication>
                 </esp>
-                <dh-group>group20</dh-group>
+                <dh-group>group19</dh-group>
                 <lifetime>
                   <hours>1</hours>
                 </lifetime>
@@ -254,10 +254,10 @@
             <global-protect-app-crypto-profiles>
               <entry name="default">
                 <encryption>
-                  <member>aes-256-cbc</member>
+                  <member>aes-128-cbc</member>
                 </encryption>
                 <authentication>
-                  <member>sha384</member>
+                  <member>sha1</member>
                 </authentication>
               </entry>
             </global-protect-app-crypto-profiles>
